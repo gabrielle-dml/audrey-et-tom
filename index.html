@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariage Emma et Lucas</title>
+<meta name="claude:search" content="Site de mariage d'une page avec une arche de branches d'olivier, les prénoms des mariés, la date et un compte à rebours. Les invités lisent l'histoire du couple, le programme (mairie, église, vin d'honneur, repas, brunch), l'accès et l'hébergement, puis répondent en tapant leur nom : ils cochent pour chaque membre de leur foyer les moments auxquels il est invité. Style faire-part en blanc, olive et vieux rose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tender and elegant: few hues, fine detail, lots of air
+   IDEA a letterpress wedding invitation from a summer garden in Provence
+   PICTURE an arch of painted olive branches and white blossoms framing the names
+   COLOUR white ground, olive-ink text, olive leaves, dusty rose accent; night is deep olive
+   TYPE Cormorant Garamond 500 display + Jost text
+   LAYOUT hero arch full width with names in its centre; sections below in two columns, stack under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121814);--alt:light-dark(#f3f5ee,#1a221c);--ink:light-dark(#22302a,#e9eee6);--soft:light-dark(#56645b,#aab5ab);--olive:light-dark(#6f7f4c,#9fb27a);--leaf2:light-dark(#8e9d68,#7d8f5c);--rose:light-dark(#b86a6a,#e0a3a3);--line:light-dark(#dfe4d8,#2c372f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,48px);margin-bottom:20px}
+h3{font-size:26px;margin-bottom:6px}
+p{margin:0 0 14px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.alt{background:var(--alt)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;flex-wrap:wrap}
+nav .mono{font:600 24px "Cormorant Garamond",serif;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;padding:8px 0;display:inline-block}
+nav ul a:hover{color:var(--rose)}
+.hero{position:relative;text-align:center;padding:0 max(5vw,16px)}
+.arch{position:relative;max-width:900px;margin:0 auto;aspect-ratio:900/640}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.names{position:absolute;inset:23% 18% 10%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.names small{font-size:16px;color:var(--soft)}
+.names h1{font-size:clamp(46px,8.5vw,96px)}
+.names h1 i{font-style:italic;color:var(--rose);font-size:.7em}
+.when{font:500 clamp(20px,2.6vw,28px) "Cormorant Garamond",serif}
+.count{display:flex;justify-content:center;gap:clamp(14px,4vw,40px);padding:6px 0 26px;flex-wrap:wrap}
+.count div{text-align:center}
+.count b{display:block;font:500 clamp(34px,5vw,48px)/1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums}
+.count span{font-size:14px;color:var(--soft)}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:13px 30px;font:500 16px Jost,sans-serif;text-decoration:none;cursor:pointer;min-height:44px}
+.btn:hover{background:var(--olive)}
+.btn[disabled]{opacity:.5;cursor:wait}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.ghost:hover{background:var(--alt)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.sample{font-size:13px;color:var(--soft);margin:14px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.lead{font:500 clamp(22px,2.6vw,28px)/1.35 "Cormorant Garamond",serif}
+.photo{aspect-ratio:4/3;border-radius:200px 200px 8px 8px;background:var(--bg);display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.photo svg{width:100%;height:100%}
+.sched{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sched li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
+.sched time{font:500 34px/1 "Cormorant Garamond",serif;color:var(--olive);white-space:nowrap;min-width:3.2em}
+.sched p{margin:0;color:var(--soft)}
+.sched .day{font-size:14px;color:var(--rose);display:block;margin-bottom:2px}
+.card{border-top:2px solid var(--olive);padding-top:18px}
+.card dl{margin:0}
+.card dt{font-size:14px;color:var(--soft);margin-top:10px}
+.card dd{margin:0}
+.hotels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
+.hotels .card p{color:var(--soft);margin:4px 0 0}
+.price{white-space:nowrap}
+label{display:block;font-size:15px;margin-bottom:6px}
+input[type=text],textarea{width:100%;font:16px Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;padding:12px 14px;min-height:46px}
+.rsvp-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px clamp(28px,5vw,64px);align-items:end;margin-bottom:28px}
+.rsvp-head h2{margin:0}.rsvp-head p{margin:0}
+.panel{background:var(--alt);border-radius:22px;padding:clamp(20px,4vw,44px)}
+.find{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.find .grow{flex:1 1 260px;max-width:620px}
+#step2 h3{font-size:32px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 22px}
+.choice{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:16px 18px;cursor:pointer;font:inherit;min-height:44px}
+.choice b{display:block;font:500 23px/1.15 "Cormorant Garamond",serif;margin-bottom:4px}
+.choice span{font-size:14px;color:var(--soft);line-height:1.4;display:block}
+.choice:hover{border-color:var(--olive)}
+.choice[aria-pressed=true]{border-color:var(--olive);background:color-mix(in srgb,var(--olive) 14%,var(--bg));box-shadow:inset 0 0 0 1px var(--olive)}
+.choice:focus-visible,.rowbtn:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.rs{width:100%;border-collapse:collapse;background:var(--bg);border-radius:14px;overflow:hidden}
+.rs th,.rs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.rs tr:last-child td{border-bottom:0}
+.rs th:first-child,.rs td:first-child{text-align:left}
+.rs thead th{font-weight:500;font-size:15px;white-space:nowrap}
+.who b{font-weight:500;margin-right:8px}
+.who .line{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.rowbtn{font:14px Jost,sans-serif;background:none;border:0;color:var(--olive);text-decoration:underline;cursor:pointer;padding:4px 0;min-height:32px}
+.cell{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;cursor:pointer;margin:0;font-size:15px}
+.cell input{width:22px;height:22px;accent-color:var(--olive);margin:0;cursor:pointer}
+.evn{display:none}
+.na{color:var(--soft);font-size:14px}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+.extras label{font-size:14px;color:var(--soft)}
+.recap{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.recap li{background:var(--bg);border-radius:14px;padding:14px 16px}
+.recap b{font-weight:500;display:block}
+.recap span{display:block;color:var(--soft);font-size:15px}
+@media(max-width:760px){.rsvp-head{grid-template-columns:minmax(0,1fr)}.choices{grid-template-columns:minmax(0,1fr)}.choice{padding:12px 16px}.rs thead{display:none}.rs,.rs tbody{display:block}.rs tr{display:flex;flex-wrap:wrap;gap:8px;padding:14px;border-bottom:1px solid var(--line)}.rs tr:last-child{border-bottom:0}.rs td{display:block;border:0;padding:0}.rs td:first-child{flex:1 1 100%}.rs td.no{display:none}.evn{display:inline}.cell{border:1px solid var(--line);border-radius:999px;padding:6px 14px}.cell:has(input:checked){border-color:var(--olive);background:color-mix(in srgb,var(--olive) 15%,transparent)}.cell input{width:18px;height:18px}}
+.msg{font-size:15px;margin:12px 0 0}
+.msg.err{color:var(--rose)}
+.demo{font-size:14px;background:color-mix(in srgb,var(--rose) 12%,transparent);border-radius:8px;padding:10px 14px;margin-bottom:20px}
+.person{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.person header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.person h3{font-size:24px;margin:0}
+.tag{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.evs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ev{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;margin:0;cursor:pointer;min-height:44px;font-size:15px;user-select:none}
+.ev input{width:18px;height:18px;accent-color:var(--olive);margin:0}
+.ev:has(input:checked){border-color:var(--olive);background:color-mix(in srgb,var(--olive) 15%,transparent)}
+.ev:has(input:disabled){cursor:default;opacity:.8}
+.allr label{font-size:14px;color:var(--soft)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.summary{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid var(--line)}
+.summary li{padding:12px 0;border-bottom:1px solid var(--line)}
+.summary b{font-weight:500}
+.summary span{display:block;color:var(--soft);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font:500 22px "Cormorant Garamond",serif}
+details p{margin:10px 0 0;color:var(--soft)}
+footer{text-align:center;background:var(--ink);color:var(--bg);padding:56px max(5vw,16px)}
+footer h2{margin-bottom:8px}
+footer p{opacity:.8;margin:4px 0}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}nav .wrap{flex-wrap:nowrap}nav ul{gap:0 14px;font-size:14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}nav ul li{flex:none}.arch{aspect-ratio:auto}.arch svg{position:relative;display:block;height:auto;aspect-ratio:900/640}.names{position:relative;inset:auto;margin-top:-30%;padding:0 12%}.names h1{font-size:40px}.names small{font-size:14px}.count{padding-top:22px}.sched li{grid-template-columns:minmax(0,1fr);gap:4px}.sched time{font-size:28px}.person{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.leaf{transform-box:fill-box;transform-origin:0 50%;animation:sway 6s ease-in-out infinite alternate}}
+@keyframes sway{to{transform:rotate(4deg)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="mono">E &amp; L</a>
+    <ul>
+      <li><a href="#histoire">Notre histoire</a></li>
+      <li><a href="#programme">Programme</a></li>
+      <li><a href="#acces">Accès</a></li>
+      <li><a href="#hebergement">Hébergement</a></li>
+      <li><a href="#questions">Questions</a></li>
+      <li><a href="#reponse">Répondre</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="arch">
+    <svg id="arch" viewBox="0 0 900 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    <div class="names">
+      <small>Avec leurs familles</small>
+      <h1>Emma <i>&amp;</i> Lucas</h1>
+      <div class="when">Samedi 12 juin 2027</div>
+      <small>Domaine des Oliviers · Gordes, Provence</small>
+    </div>
+  </div>
+  <div class="count" id="count" data-date="2027-06-12T15:00:00">
+    <div><b id="cd">–</b><span>jours</span></div>
+    <div><b id="ch">–</b><span>heures</span></div>
+    <div><b id="cm">–</b><span>minutes</span></div>
+  </div>
+  <a class="btn" href="#reponse">Répondre avant le 1er avril</a>
+  <p class="sample">Les prénoms, dates et lieux de cette page sont des exemples à remplacer.</p>
+  <div style="height:48px"></div>
+</header>
+
+<section class="band alt" id="histoire">
+  <div class="wrap two">
+    <div>
+      <h2>Notre histoire</h2>
+      <p class="lead">Nous nous sommes rencontrés un mardi pluvieux dans une librairie de Lyon, en tendant la main vers le dernier exemplaire du même roman.</p>
+      <p>Lucas l'a laissé à Emma, à condition qu'elle lui raconte la fin autour d'un café. Six ans, deux villes et un chat très patient plus tard, il a fait sa demande au coucher du soleil sur une colline au-dessus de Gordes, la bague cachée dans ce même livre.</p>
+      <p>Nous avons hâte de fêter ça avec ceux qui ont rendu ces années si belles.</p>
+    </div>
+    <div class="photo" aria-label="Emplacement pour une photo du couple">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <circle cx="300" cy="90" r="38" fill="var(--rose)" opacity=".5"/>
+        <path d="M0 220 Q90 170 190 205 T400 190 V300 H0Z" fill="var(--leaf2)" opacity=".55"/>
+        <path d="M0 250 Q120 210 230 240 T400 235 V300 H0Z" fill="var(--olive)"/>
+        <g fill="var(--ink)"><circle cx="178" cy="168" r="11"/><path d="M168 180h20l6 52h-32z"/><circle cx="214" cy="164" r="11"/><path d="M204 176h20l10 56h-40z"/></g>
+        <text x="200" y="285" text-anchor="middle" font-size="14" fill="var(--bg)" font-family="Jost,sans-serif">Remplacez par votre plus belle photo</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="programme">
+  <div class="wrap two">
+    <div>
+      <h2>Programme</h2>
+      <p>Votre faire-part précise les moments auxquels vous êtes convié·e·s. Vous les retrouverez aussi en répondant plus bas.</p>
+      <p>Tenue : élégante et champêtre. Le vin d'honneur se passe sur l'herbe, oubliez les talons aiguilles.</p>
+    </div>
+    <ol class="sched">
+      <li><time>11:00</time><div><span class="day">Samedi 12 juin</span><h3>Mairie</h3><p>Mariage civil à la mairie de Gordes, en petit comité.</p></div></li>
+      <li><time>15:00</time><div><span class="day">Samedi 12 juin</span><h3>Église</h3><p>Cérémonie religieuse à l'église Saint-Firmin de Gordes. Merci d'arriver vers 14 h 40.</p></div></li>
+      <li><time>16:30</time><div><span class="day">Samedi 12 juin</span><h3>Vin d'honneur</h3><p>Sous les oliviers du Domaine, avec musique live.</p></div></li>
+      <li><time>19:30</time><div><span class="day">Samedi 12 juin</span><h3>Repas</h3><p>Dîner provençal dans la cour, puis soirée dansante jusqu'au bout de la nuit.</p></div></li>
+      <li><time>11:00</time><div><span class="day">Dimanche 13 juin</span><h3>Brunch</h3><p>Au bord de la piscine du Domaine, en toute détente.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="acces">
+  <div class="wrap">
+    <h2>Accès</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Les lieux</h3>
+        <dl>
+          <dt>Mairie et église</dt><dd>Place du Château, 84220 Gordes</dd>
+          <dt>Vin d'honneur, repas et brunch</dt><dd>Domaine des Oliviers, route de Gordes, 84220 Gordes</dd>
+          <dt>Parking</dt><dd>Gratuit au Domaine, suivre les panneaux après le champ de lavande</dd>
+          <dt>Plan</dt><dd><a href="https://maps.google.com/?q=Gordes+France">Ouvrir dans Google Maps</a></dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>En avion ou en train</h3>
+        <dl>
+          <dt>Aéroport le plus proche</dt><dd>Marseille Provence (MRS), environ 1 h 15 en voiture</dd>
+          <dt>En train</dt><dd>TGV jusqu'à Avignon, puis environ 45 min en voiture</dd>
+          <dt>Navette</dt><dd>Une navette gratuite part de la gare d'Avignon TGV à 13 h 45 et repart du Domaine à 1 h 15</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="hebergement">
+  <div class="wrap">
+    <h2>Hébergement</h2>
+    <p style="max-width:640px">Des chambres sont réservées jusqu'au 1er mars. Précisez « Mariage Emma et Lucas » en réservant.</p>
+    <div class="hotels" style="margin-top:28px">
+      <div class="card"><h3>Au Domaine</h3><p>12 chambres sur place, premiers arrivés, premiers servis.</p><p class="price">À partir de 160 € / nuit</p></div>
+      <div class="card"><h3>Hôtel Le Mas</h3><p>À 5 minutes, avec piscine et jardin.</p><p class="price">À partir de 120 € / nuit</p></div>
+      <div class="card"><h3>Gîtes à Gordes</h3><p>Pour les groupes, à 10 minutes en voiture.</p><p class="price">À partir de 90 € / nuit</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="questions">
+  <div class="wrap two">
+    <div><h2>Questions</h2><p>Une autre question ? Écrivez-nous à emma.lucas.mariage@example.com.</p></div>
+    <div>
+      <details><summary>Puis-je venir accompagné·e ?</summary><p>Les personnes invitées avec vous apparaissent quand vous répondez. Si un nom manque, écrivez-nous.</p></details>
+      <details><summary>Les enfants sont-ils les bienvenus ?</summary><p>Oui, lorsqu'ils sont indiqués sur votre réponse. Pensez à nous signaler leurs allergies éventuelles.</p></details>
+      <details><summary>Avez-vous une liste de mariage ?</summary><p>Votre présence est notre plus beau cadeau. Une urne pour notre voyage de noces sera présente au vin d'honneur.</p></details>
+      <details><summary>Quel temps fera-t-il ?</summary><p>À la mi-juin en Provence, il fait en général 26 à 30 °C la journée et plus frais le soir. Prévoyez une petite laine.</p></details>
+      <details><summary>Puis-je modifier ma réponse ?</summary><p>Oui, jusqu'au 1er avril 2027 : tapez à nouveau votre nom, vos réponses précédentes s'afficheront.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reponse">
+  <div class="wrap">
+    <div class="rsvp-head">
+      <h2>Répondre</h2>
+      <p>Merci de répondre <b>avant le 1er avril 2027</b>. Tapez votre prénom et votre nom tels qu'ils figurent sur le faire-part : vous répondrez pour toutes les personnes invitées avec vous, et pourrez modifier votre réponse plus tard.</p>
+    </div>
+    <div class="panel" id="rsvp">
+      <p class="demo" id="demo" hidden>Mode démo : essayez « Sophie Martin » ou « Marc Dubois ». Les réponses ne sont pas enregistrées.</p>
+
+      <form id="step1" class="find" novalidate>
+        <div class="grow"><label for="who">Prénom et nom</label><input type="text" id="who" autocomplete="name" placeholder="ex. Sophie Martin"></div>
+        <div style="align-self:end"><button class="btn" type="submit" id="findBtn">Rechercher</button></div>
+      </form>
+      <p class="msg" id="msg1" role="status"></p>
+
+      <form id="step2" hidden novalidate>
+        <h3 id="hello"></h3>
+        <p id="forwho" style="color:var(--soft);margin:0"></p>
+        <div class="choices" role="group" aria-label="Votre réponse">
+          <button type="button" class="choice" data-mode="all" aria-pressed="false"><b id="cAll">Nous serons tous là</b><span id="cAllSub">Tout le monde, à tous les moments où vous êtes invités</span></button>
+          <button type="button" class="choice" data-mode="some" aria-pressed="false"><b>Seulement certains moments</b><span>Cochez ci-dessous qui vient à quoi</span></button>
+          <button type="button" class="choice" data-mode="none" aria-pressed="false"><b id="cNone">Nous ne pourrons pas venir</b><span>Merci de nous prévenir</span></button>
+        </div>
+        <div class="scroll"><table class="rs" id="grid"></table></div>
+        <div id="extras">
+          <div class="extras" id="allergies"></div>
+          <div style="margin-top:18px"><label for="comment">Un mot pour les mariés (facultatif)</label><textarea id="comment" rows="3"></textarea></div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit" id="saveBtn">Envoyer ma réponse</button>
+          <button class="btn ghost" type="button" id="backBtn">Ce n'est pas moi</button>
+        </div>
+        <p class="msg" id="msg2" role="status"></p>
+      </form>
+
+      <div id="step3" hidden>
+        <h3 id="doneTitle">Merci !</h3>
+        <p id="doneText"></p>
+        <ul class="recap" id="recap"></ul>
+        <button class="btn ghost" type="button" id="editBtn">Modifier ma réponse</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>Emma &amp; Lucas</h2>
+  <p>12 juin 2027 · Domaine des Oliviers, Gordes</p>
+  <p>emma.lucas.mariage@example.com</p>
+</footer>
+
+<script>
+{
+  /* ===== À REMPLIR : l'URL de l'application Web Google Apps Script =====
+     Laissez vide pour le mode démo. */
+  const SCRIPT_URL = '';
+
+  /* ----- arche de branches d'olivier ----- */
+  const svg = document.getElementById('arch');
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  let out = '<defs><path id="lf" d="M0 0 C10 -9 30 -9 42 0 C30 9 10 9 0 0Z"/></defs>';
+  const cx = 450, cy = 640, rx = 380, ry = 560;
+  const pts = [];
+  for (let t = 0.04; t <= 0.96; t += 0.012) {
+    const a = Math.PI * (1 - t);
+    pts.push([cx + rx * Math.cos(a), cy - ry * Math.sin(a) * 0.98, a]);
+  }
+  out += '<path d="M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') + '" fill="none" stroke="var(--olive)" stroke-width="2.4"/>';
+  pts.forEach((p, i) => {
+    if (i % 2) return;
+    const base = -p[2] * 180 / Math.PI;
+    [-1, 1].forEach(side => {
+      const ang = base + side * (55 + rnd() * 35);
+      const s = 0.6 + rnd() * 0.55;
+      const fill = rnd() > 0.45 ? 'var(--olive)' : 'var(--leaf2)';
+      out += `<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${s.toFixed(2)})"><use href="#lf" class="${i % 6 === 0 ? 'leaf' : ''}" fill="${fill}"/></g>`;
+    });
+  });
+  const flower = (x, y, r) => {
+    let f = '';
+    for (let k = 0; k < 5; k++) {
+      const a = k * 72 + rnd() * 20;
+      f += `<ellipse cx="${x}" cy="${y - r * 0.6}" rx="${r * 0.48}" ry="${r * 0.7}" transform="rotate(${a.toFixed(0)} ${x} ${y})" fill="var(--bg)" stroke="var(--rose)" stroke-width="1.4"/>`;
+    }
+    return f + `<circle cx="${x}" cy="${y}" r="${r * 0.28}" fill="var(--rose)"/>`;
+  };
+  [[0.18, 16], [0.33, 12], [0.5, 20], [0.67, 12], [0.82, 16], [0.42, 9], [0.58, 9]].forEach(([t, r]) => {
+    const a = Math.PI * (1 - t);
+    out += flower((cx + rx * Math.cos(a)).toFixed(1), (cy - ry * Math.sin(a) * 0.98).toFixed(1), r);
+  });
+  svg.innerHTML = out;
+
+  /* ----- compte à rebours ----- */
+  const target = new Date(document.getElementById('count').dataset.date);
+  const set = (id, v) => { document.getElementById(id).textContent = v; };
+  const tick = () => {
+    let ms = Math.max(0, target - new Date());
+    const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+    const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+    set('cd', d); set('ch', h); set('cm', Math.floor(ms / 6e4));
+  };
+  tick(); setInterval(tick, 30000);
+
+  /* ----- RSVP ----- */
+  const EVENTS = [
+    { cle: 'mairie', nom: 'Mairie' }, { cle: 'eglise', nom: 'Église' },
+    { cle: 'vin', nom: "Vin d'honneur" }, { cle: 'repas', nom: 'Repas' }, { cle: 'brunch', nom: 'Brunch' }
+  ];
+  const TYPES = { 'adulte': 'Adulte', 'enfant': 'Enfant', '+1': 'Accompagnant·e' };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-'’]/g, ' ').replace(/\s+/g, ' ').trim();
+
+  /* Données d'exemple pour le mode démo (quand SCRIPT_URL est vide). */
+  const DEMO = [
+    { foyer: 'Martin', prenom: 'Sophie', nom: 'Martin', type: 'adulte', inv: ['mairie', 'eglise', 'vin', 'repas', 'brunch'] },
+    { foyer: 'Martin', prenom: 'Paul', nom: 'Martin', type: '+1', inv: ['mairie', 'eglise', 'vin', 'repas', 'brunch'] },
+    { foyer: 'Martin', prenom: 'Léa', nom: 'Martin', type: 'enfant', inv: ['eglise', 'vin', 'repas'] },
+    { foyer: 'Dubois', prenom: 'Marc', nom: 'Dubois', type: 'adulte', inv: ['eglise', 'vin'] },
+    { foyer: 'Dubois', prenom: 'Claire', nom: 'Dubois', type: 'adulte', inv: ['eglise', 'vin'] }
+  ];
+  const demoSaved = {};
+  const demo = {
+    find(name) {
+      const n = norm(name);
+      const me = DEMO.find(p => norm(p.prenom + ' ' + p.nom) === n || norm(p.nom + ' ' + p.prenom) === n);
+      if (!me) return { ok: false, error: 'notfound' };
+      const saved = demoSaved[me.foyer] || {};
+      return {
+        ok: true, ferme: false, commentaire: saved.comment || '',
+        personnes: DEMO.filter(p => p.foyer === me.foyer).map(p => {
+          const s = (saved.people || []).find(x => x.prenom === p.prenom && x.nom === p.nom);
+          const invite = {}, reponse = {};
+          EVENTS.forEach(e => {
+            invite[e.cle] = p.inv.includes(e.cle);
+            reponse[e.cle] = s && invite[e.cle] ? (s.events[e.cle] ? 'Oui' : 'Non') : '';
+          });
+          return { prenom: p.prenom, nom: p.nom, type: p.type, invite, reponse, allergies: s ? s.allergies : '', repondu: !!s };
+        })
+      };
+    },
+    save(req) {
+      const me = DEMO.find(p => norm(p.prenom + ' ' + p.nom) === norm(req.name) || norm(p.nom + ' ' + p.prenom) === norm(req.name));
+      demoSaved[me.foyer] = { people: req.people, comment: req.comment };
+      return { ok: true };
+    }
+  };
+
+  async function api(body) {
+    if (!SCRIPT_URL) {
+      await new Promise(r => setTimeout(r, 400));
+      return body.action === 'find' ? demo.find(body.name) : demo.save(body);
+    }
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    });
+    return res.json();
+  }
+
+  let current = null;   // { name, data }
+  if (!SCRIPT_URL) $('demo').hidden = false;
+
+  function show(step) {
+    $('step1').hidden = step !== 1;
+    $('msg1').hidden = step !== 1;
+    $('step2').hidden = step !== 2;
+    $('step3').hidden = step !== 3;
+  }
+
+  $('step1').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('who').value.trim();
+    const msg = $('msg1');
+    msg.className = 'msg';
+    if (name.split(/\s+/).length < 2) {
+      msg.className = 'msg err';
+      msg.textContent = 'Merci d\'indiquer votre prénom et votre nom.';
+      return;
+    }
+    $('findBtn').disabled = true;
+    msg.textContent = 'Recherche…';
+    try {
+      const data = await api({ action: 'find', name });
+      if (!data.ok) {
+        msg.className = 'msg err';
+        msg.textContent = data.error === 'notfound'
+          ? 'Nous ne trouvons pas ce nom. Vérifiez l\'orthographe (comme sur le faire-part) ou écrivez-nous.'
+          : 'Un problème est survenu. Merci de réessayer dans un instant.';
+        return;
+      }
+      msg.textContent = '';
+      current = { name, data };
+      const anyAnswer = data.personnes.some(p => p.repondu);
+      if (anyAnswer) renderDone(true); else renderForm();
+    } catch (err) {
+      msg.className = 'msg err';
+      msg.textContent = 'Connexion impossible. Vérifiez votre réseau et réessayez.';
+    } finally {
+      $('findBtn').disabled = false;
+    }
+  });
+
+  const boxes = () => [...$('grid').querySelectorAll('input[type=checkbox]')];
+  let mode = null;   // 'all' | 'some' | 'none'
+
+  function setMode(m) {
+    mode = m;
+    document.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    $('extras').hidden = m === 'none';
+    $('msg2').textContent = '';
+  }
+  function syncRows() {
+    $('grid').querySelectorAll('tbody tr').forEach(tr => {
+      const bs = [...tr.querySelectorAll('input[type=checkbox]')];
+      const btn = tr.querySelector('.rowbtn');
+      if (btn) btn.textContent = bs.every(b => b.checked) ? 'Ne vient pas' : 'Vient à tout';
+    });
+  }
+  function fromBoxes() {
+    const bs = boxes();
+    if (bs.every(b => b.checked)) return 'all';
+    if (bs.every(b => !b.checked)) return 'none';
+    return 'some';
+  }
+
+  function renderForm() {
+    const { data } = current;
+    const ps = data.personnes;
+    const solo = ps.length === 1;
+    const me = ps.find(p => norm(p.prenom + ' ' + p.nom) === norm(current.name) || norm(p.nom + ' ' + p.prenom) === norm(current.name)) || ps[0];
+    $('hello').textContent = 'Bonjour ' + me.prenom + ' !';
+    const names = ps.map(p => p.prenom);
+    $('forwho').textContent = solo ? 'Votre invitation :' : 'Vous répondez pour ' + names.slice(0, -1).join(', ') + ' et ' + names[names.length - 1] + '.';
+    $('cAll').textContent = solo ? 'Je serai là' : 'Nous serons tous là';
+    $('cAllSub').textContent = solo ? 'À tous les moments où vous êtes invité·e' : 'Tout le monde, à tous les moments où chacun est invité';
+    $('cNone').textContent = solo ? 'Je ne pourrai pas venir' : 'Nous ne pourrons pas venir';
+
+    const evs = EVENTS.filter(e => ps.some(p => p.invite[e.cle]));
+    const dis = data.ferme ? 'disabled' : '';
+    $('grid').innerHTML =
+      '<thead><tr><th scope="col">Invité·e</th>' + evs.map(e => `<th scope="col">${esc(e.nom)}</th>`).join('') + '</tr></thead><tbody>' +
+      ps.map((p, i) => '<tr><td class="who"><div class="line"><b>' + esc(p.prenom + ' ' + p.nom) + '</b><span class="tag">' + esc(TYPES[p.type] || p.type) + '</span>' +
+        (solo || data.ferme ? '' : `<button type="button" class="rowbtn" data-row="${i}">Vient à tout</button>`) + '</div></td>' +
+        evs.map(e => p.invite[e.cle]
+          ? `<td><label class="cell"><input type="checkbox" id="p${i}-${e.cle}" ${p.reponse[e.cle] === 'Oui' ? 'checked' : ''} ${dis} aria-label="${esc(p.prenom + ' : ' + e.nom)}"><span class="evn">${esc(e.nom)}</span></label></td>`
+          : '<td class="no"><span class="na" title="Non invité·e">–</span></td>').join('') + '</tr>').join('') +
+      '</tbody>';
+
+    $('allergies').innerHTML = ps.map((p, i) => `<div><label for="p${i}-all">Allergies ou régime de ${esc(p.prenom)}</label>
+      <input type="text" id="p${i}-all" value="${esc(p.allergies)}" placeholder="Aucune" ${dis}></div>`).join('');
+
+    const answered = ps.some(p => p.repondu);
+    setMode(answered ? fromBoxes() : null);
+    syncRows();
+    $('comment').value = data.commentaire || '';
+    $('comment').disabled = !!data.ferme;
+    $('saveBtn').hidden = !!data.ferme;
+    $('msg2').className = 'msg';
+    $('msg2').textContent = data.ferme ? 'La date limite est passée : les réponses ne peuvent plus être modifiées. Écrivez-nous en cas de changement.' : '';
+    show(2);
+    $('reponse').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
+    if (current?.data.ferme) return;
+    const m = b.dataset.mode;
+    if (m === 'all') boxes().forEach(x => { x.checked = true; });
+    if (m === 'none') boxes().forEach(x => { x.checked = false; });
+    setMode(m);
+    syncRows();
+    if (m === 'some') $('grid').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }));
+  $('grid').addEventListener('change', () => { setMode(fromBoxes() === 'all' ? 'all' : 'some'); syncRows(); });
+  $('grid').addEventListener('click', e => {
+    const btn = e.target.closest('.rowbtn');
+    if (!btn) return;
+    const bs = [...btn.closest('tr').querySelectorAll('input[type=checkbox]')];
+    const all = bs.every(b => b.checked);
+    bs.forEach(b => { b.checked = !all; });
+    setMode(fromBoxes() === 'all' ? 'all' : (fromBoxes() === 'none' ? 'none' : 'some'));
+    syncRows();
+  });
+
+  $('step2').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!mode) {
+      $('msg2').className = 'msg err';
+      $('msg2').textContent = 'Choisissez d\'abord une des trois réponses ci-dessus.';
+      return;
+    }
+    if (mode !== 'none' && fromBoxes() === 'none') {
+      $('msg2').className = 'msg err';
+      $('msg2').textContent = 'Aucun moment n\'est coché. Cochez au moins un moment, ou choisissez « ne pourrons pas venir ».';
+      return;
+    }
+    const people = current.data.personnes.map((p, i) => {
+      const events = {};
+      EVENTS.forEach(ev => { if (p.invite[ev.cle]) events[ev.cle] = $(`p${i}-${ev.cle}`).checked; });
+      return { prenom: p.prenom, nom: p.nom, events, allergies: $(`p${i}-all`).value.trim() };
+    });
+    const comment = $('comment').value.trim();
+    $('saveBtn').disabled = true;
+    $('msg2').className = 'msg';
+    $('msg2').textContent = 'Envoi en cours…';
+    try {
+      const res = await api({ action: 'save', name: current.name, people, comment });
+      if (!res.ok) {
+        $('msg2').className = 'msg err';
+        $('msg2').textContent = res.error === 'closed'
+          ? 'La date limite est passée. Écrivez-nous pour tout changement.'
+          : 'L\'envoi n\'a pas fonctionné. Merci de réessayer.';
+        return;
+      }
+      current.data.commentaire = comment;
+      current.data.personnes.forEach((p, i) => {
+        EVENTS.forEach(ev => { p.reponse[ev.cle] = p.invite[ev.cle] ? (people[i].events[ev.cle] ? 'Oui' : 'Non') : ''; });
+        p.allergies = people[i].allergies;
+        p.repondu = true;
+      });
+      renderDone(false);
+    } catch (err) {
+      $('msg2').className = 'msg err';
+      $('msg2').textContent = 'Connexion impossible : votre réponse n\'a pas été envoyée. Réessayez.';
+    } finally {
+      $('saveBtn').disabled = false;
+    }
+  });
+
+  function renderDone(fromBefore) {
+    const { data } = current;
+    const coming = data.personnes.some(p => EVENTS.some(e => p.reponse[e.cle] === 'Oui'));
+    $('doneTitle').textContent = fromBefore ? 'Votre réponse' : (coming ? 'Merci, à très bientôt !' : 'Merci de nous avoir prévenus');
+    $('doneText').textContent = fromBefore
+      ? 'Voici ce que nous avons reçu pour votre foyer.'
+      : (coming ? 'Votre réponse est bien enregistrée. Nous avons hâte de vous voir !' : 'Votre réponse est bien enregistrée. Vous nous manquerez.');
+    $('recap').innerHTML = data.personnes.map(p => {
+      const yes = EVENTS.filter(e => p.reponse[e.cle] === 'Oui').map(e => e.nom);
+      const line = yes.length ? yes.join(', ') : 'Ne pourra pas venir';
+      return `<li><b>${esc(p.prenom)} ${esc(p.nom)}</b><span>${esc(line)}${p.allergies ? ' · ' + esc(p.allergies) : ''}</span></li>`;
+    }).join('');
+    $('editBtn').textContent = data.ferme ? 'Retour' : 'Modifier ma réponse';
+    show(3);
+  }
+
+  $('editBtn').addEventListener('click', () => { if (current.data.ferme) { show(1); } else { renderForm(); } });
+  $('backBtn').addEventListener('click', () => { current = null; $('who').value = ''; show(1); $('who').focus(); });
+}
+</script>
+</body>
+</html>
