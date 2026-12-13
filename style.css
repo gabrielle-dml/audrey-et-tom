@@ -49,21 +49,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .day p:last-child{margin-bottom:0}
 .fri{background:#F9E7E6;color:#D0AFA8;grid-template-columns:34% minmax(0,1fr);min-height:430px}
 .sat{background:#F4A785;color:#D36337;grid-template-columns:minmax(0,1fr) 37%;min-height:535px;padding-left:26vw}
-.sat .txt{max-width:660px}
+.sat .txt{max-width:min(660px,32vw)}
 .sun{background:var(--yellow);color:#A48B26;grid-template-columns:38% minmax(0,1fr);min-height:450px}
-.art{display:grid;justify-items:center;position:relative;z-index:2}
-.card{display:block;overflow:visible;filter:drop-shadow(0 6px 9px rgba(90,50,20,.28))}
-.card .G{font-family:Gloock,Georgia,serif;fill:currentColor}
-.card .M{font-family:Montserrat,Arial,sans-serif;font-weight:300;fill:currentColor}
-.card .S{font-family:"Monsieur La Doulaise",cursive;stroke:currentColor;stroke-width:.4}
-.card .r{stroke:currentColor;fill:none}
-.card .dots{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-dasharray:0 10}
-.c-fri{width:min(325px,100%);transform:rotate(-7deg);margin-block:-62px -90px}
-.duo{position:relative;width:min(590px,100%);aspect-ratio:590/560;margin-block:-84px -84px}
-.duo .card{position:absolute}
-.c-sat{width:66%;left:0;top:0;transform:rotate(-9deg);color:#D36336}
-.c-eve{width:60%;right:0;top:13%;transform:rotate(6deg);color:#9292C7}
-.c-sun{width:min(540px,100%);transform:rotate(-6deg);margin-block:-66px}
+/* cartes du programme : posées à cheval sur les bandes de couleur */
+.art{z-index:2}
+.card{position:absolute;top:50%;height:auto;transform:translate(-50%,-50%)}
+.c-fri{left:23.3%;width:min(21.6vw,460px)}
+.c-sat{left:75.9%;width:min(34.5vw,735px)}
+.c-sun{left:23.8%;width:min(32.6vw,695px)}
 
 /* bas de page */
 .cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;min-height:178px;padding:40px 16px;background:var(--beige)}
@@ -136,6 +129,10 @@ footer{background:var(--ivory);color:var(--olive);font-size:12px;text-align:cent
 .recap li{background:#fff;border-radius:14px;padding:14px 16px}
 .recap b,.recap span{display:block}
 
+@media(max-width:1700px){
+.sat{padding-left:13vw}
+.sat .txt{max-width:44vw}
+}
 @media(max-width:1200px){
 .top nav{gap:22px}
 .sat{padding-left:12vw}
@@ -159,9 +156,10 @@ html{scroll-padding-top:112px}
 .day .art{order:-1}
 .day .txt,.sat .txt{max-width:none}
 .day h2{margin-left:.1em;margin-bottom:26px}
-.c-fri{width:min(270px,78vw);margin-block:-20px 0}
-.duo{width:min(430px,92vw);margin-block:-20px 0}
-.c-sun{width:min(380px,86vw);margin-block:-10px 0}
+.card{position:static;display:block;transform:none;margin:0 auto}
+.c-fri{width:min(330px,86vw)}
+.c-sat{width:min(520px,calc(100vw - 16px));margin-inline:calc(50% - min(260px,50vw - 8px))}
+.c-sun{width:min(440px,94vw);margin-inline:calc(50% - min(220px,47vw))}
 .friends{padding:80px 24px}
 .row,.row.two{grid-template-columns:minmax(0,1fr);gap:64px}
 .row.two{margin-top:72px}
