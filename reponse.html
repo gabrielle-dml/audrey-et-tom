@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirmer votre venue · Mariage Aud et Tom</title>
+<meta name="claude:search" content="Site de mariage en plusieurs pages : programme des trois jours, histoire du couple, hébergements, contact et confirmation de présence. Style faire-part beige et doré, grandes initiales calligraphiées et photos en noir et blanc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Monsieur+La+Doulaise&family=Montserrat:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <nav aria-label="Menu principal">
+    <a href="index.html">Le programme</a>
+    <a href="histoire.html">Notre histoire</a>
+    <a href="hebergements.html">Hébergements</a>
+  </nav>
+  <div class="pills">
+    <a class="pill line" href="contact.html">Nous contacter</a>
+    <a class="pill gold" href="reponse.html" aria-current="page">Confirmer votre venue</a>
+  </div>
+</header>
+
+<main>
+<section class="plain rsvp" id="reponse">
+  <h1 aria-label="Confirmer votre venue"><span class="cap ">C</span>onfirmer votre venue</h1>
+  <p>Merci de répondre <b>avant le 1er avril 2027</b>. Tapez votre prénom et votre nom tels qu'ils figurent sur le faire-part : vous répondrez pour toutes les personnes invitées avec vous, et pourrez modifier votre réponse plus tard.</p>
+  <div class="panel">
+    <p class="demo" id="demo" hidden>Mode démo : essayez « Sophie Martin » ou « Marc Dubois ». Les réponses ne sont pas enregistrées.</p>
+    <form id="step1" class="find" novalidate>
+        <div class="grow"><label for="who">Prénom et nom</label><input type="text" id="who" autocomplete="name" placeholder="ex. Sophie Martin"></div>
+        <div style="align-self:end"><button class="btn" type="submit" id="findBtn">Rechercher</button></div>
+      </form>
+      <p class="msg" id="msg1" role="status"></p>
+
+      <form id="step2" hidden novalidate>
+        <h3 id="hello"></h3>
+        <p id="forwho" style="color:var(--soft);margin:0"></p>
+        <div class="choices" role="group" aria-label="Votre réponse">
+          <button type="button" class="choice" data-mode="all" aria-pressed="false"><b id="cAll">Nous serons tous là</b><span id="cAllSub">Tout le monde, à tous les moments où vous êtes invités</span></button>
+          <button type="button" class="choice" data-mode="some" aria-pressed="false"><b>Seulement certains moments</b><span>Cochez ci-dessous qui vient à quoi</span></button>
+          <button type="button" class="choice" data-mode="none" aria-pressed="false"><b id="cNone">Nous ne pourrons pas venir</b><span>Merci de nous prévenir</span></button>
+        </div>
+        <div class="scroll"><table class="rs" id="grid"></table></div>
+        <div id="extras">
+          <div class="extras" id="allergies"></div>
+          <div style="margin-top:18px"><label for="comment">Un mot pour les mariés (facultatif)</label><textarea id="comment" rows="3"></textarea></div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit" id="saveBtn">Envoyer ma réponse</button>
+          <button class="btn ghost" type="button" id="backBtn">Ce n'est pas moi</button>
+        </div>
+        <p class="msg" id="msg2" role="status"></p>
+      </form>
+
+      <div id="step3" hidden>
+        <h3 id="doneTitle">Merci !</h3>
+        <p id="doneText"></p>
+        <ul class="recap" id="recap"></ul>
+        <button class="btn ghost" type="button" id="editBtn">Modifier ma réponse</button>
+      </div>
+  </div>
+</section>
+</main>
+
+<footer>Site développé par Gabrielle Dumenil</footer>
+
+<script>
+  /* ===== À REMPLIR : l'URL de l'application Web Google Apps Script =====
+     Laissez vide pour le mode démo. */
+  const SCRIPT_URL = '';
+</script>
+<script src="rsvp.js"></script>
+</body>
+</html>
