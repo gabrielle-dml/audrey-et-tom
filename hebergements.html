@@ -14,6 +14,9 @@
 <body>
 
 <header class="top">
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path class="bars" d="M0 2H28M0 10H28M0 18H28"/><path class="cross" d="M4 0 24 20M24 0 4 20"/></svg></button>
+  <a class="logo" href="index.html" aria-label="Accueil"><img src="photos/logo.svg" width="33" height="45" alt=""></a>
+  <div class="menu" id="menu">
   <nav aria-label="Menu principal">
     <a href="index.html">Le programme</a>
     <a href="histoire.html">Notre histoire</a>
@@ -23,15 +26,18 @@
     <a class="pill line" href="contact.html">Nous contacter</a>
     <a class="pill gold" href="reponse.html">Confirmer votre venue</a>
   </div>
+  <img class="menu-logo" src="photos/logo.svg" width="94" height="127" alt="">
+  </div>
 </header>
+<script src="menu.js"></script>
 
 <main>
 <section class="hero">
   <div class="hero-text">
-    <h1 class="big"><img src="titres/hebergements.png" width="601" height="279" style="--w:601;--m:0" alt="Hébergements entre Betton et Vezin-le-Coquet"></h1>
+    <h1 class="big"><picture><source media="(max-width:860px)" srcset="titres/hebergements-clair.png"><img src="titres/hebergements.png" width="601" height="279" style="--w:601;--m:0" alt="Hébergements entre Betton et Vezin-le-Coquet"></picture></h1>
     <a class="chev" href="#suite" aria-label="Voir la suite"><svg viewBox="0 0 44 36" width="44" height="36" aria-hidden="true"><path d="M3 4 22 22 41 4M3 14 22 32 41 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
   </div>
-  <div class="hero-photo"><img src="photos/hebergements.jpg" alt="Vue aérienne ancienne d’une église et de son village" onerror="this.remove()"></div>
+  <div class="hero-photo sombre"><img src="photos/hebergements.jpg" alt="Vue aérienne ancienne d’une église et de son village" onerror="this.remove()"></div>
 </section>
 
 <section class="hotels" id="suite">

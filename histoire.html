@@ -14,6 +14,9 @@
 <body>
 
 <header class="top">
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path class="bars" d="M0 2H28M0 10H28M0 18H28"/><path class="cross" d="M4 0 24 20M24 0 4 20"/></svg></button>
+  <a class="logo" href="index.html" aria-label="Accueil"><img src="photos/logo.svg" width="33" height="45" alt=""></a>
+  <div class="menu" id="menu">
   <nav aria-label="Menu principal">
     <a href="index.html">Le programme</a>
     <a href="histoire.html" aria-current="page">Notre histoire</a>
@@ -23,12 +26,15 @@
     <a class="pill line" href="contact.html">Nous contacter</a>
     <a class="pill gold" href="reponse.html">Confirmer votre venue</a>
   </div>
+  <img class="menu-logo" src="photos/logo.svg" width="94" height="127" alt="">
+  </div>
 </header>
+<script src="menu.js"></script>
 
 <main>
 <section class="hero">
   <div class="hero-text story">
-    <h1 class="big"><img src="titres/histoire.png" width="607" height="242" style="--w:607;--m:0" alt="Notre histoire, 2013 - 2027"></h1>
+    <h1 class="big"><picture><source media="(max-width:860px)" srcset="titres/histoire-clair.png"><img src="titres/histoire.png" width="607" height="242" style="--w:607;--m:0" alt="Notre histoire, 2013 - 2027"></picture></h1>
     <div class="prose">
       <p>On aimerait pouvoir vous dire que notre idylle a commencé sur les bancs de l'école... Mais la vérité est tout autre. Si c'est à ce moment que nos chemins se sont croisés pour la première fois, ce n'est pas pour autant cette période qui nous aura fait succomber au charme l'un de l'autre.</p>
       <p>À défaut du coup de foudre, on parlerait plutôt dans notre cas, d'un orage qui gronde au loin. Celui dont on aperçoit les lumières au-delà des collines, mais pour lequel il faut compter des secondes avant de pouvoir l'entendre tonner.</p>
